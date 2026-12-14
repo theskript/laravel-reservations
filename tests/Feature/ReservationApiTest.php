@@ -153,6 +153,13 @@ class ReservationApiTest extends TestCase
         $this->getJson('/api/nowhere')->assertStatus(404)->assertJson(['code' => 'not_found']);
     }
 
+    public function test_a_wrong_method_is_a_method_not_allowed_problem(): void
+    {
+        $response = $this->getJson('/api/reservations')->assertStatus(405)->assertJson(['code' => 'method_not_allowed']);
+
+        $this->assertStringContainsString('application/problem+json', $response->headers->get('Content-Type'));
+    }
+
     public function test_the_database_itself_refuses_a_second_live_row_for_a_slot(): void
     {
         $this->hold();

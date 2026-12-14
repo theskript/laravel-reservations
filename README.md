@@ -17,7 +17,7 @@ Two people ask for the same slot at the same moment, a client retries a request 
 
 ## Run
 
-Needs PHP 8.3 or later and Composer.
+Needs PHP 8.3 or later (`composer.json` requires `^8.3`) and Composer. CI runs the tests on PHP 8.4 only, so 8.3 is not tested.
 
 ```sh
 composer install
@@ -38,7 +38,7 @@ Slots are one hour long, on the hour, between 08:00 and 18:00 UTC, and in the fu
 
 ## What the tests measure
 
-Hold creation, replay, equivalent spellings, key conflict, `slot_taken`, seven kinds of invalid input, missing or short keys, expiry and reuse of an expired slot, the confirm preconditions, confirm after expiry, cancel and reuse, 404 problems, and two direct database checks: the database itself refuses a second live row, and cancelled or expired rows do not block a slot.
+Hold creation, replay, equivalent spellings, key conflict, `slot_taken`, seven kinds of invalid input, missing or short keys, expiry and reuse of an expired slot, the confirm preconditions, confirm after expiry, cancel and reuse, 404 and 405 problems, and two direct database checks: the database itself refuses a second live row, and cancelled or expired rows do not block a slot.
 
 ## What the tests do not show
 
